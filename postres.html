@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postres Deliciosos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdfbf7;
+            color: #4a3b32;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #8c6239;
+            color: #ffffff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24pt;
+        }
+        nav {
+            background-color: #f5ebe0;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 2px solid #e3d5ca;
+        }
+        nav a {
+            color: #6c584c;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+            font-size: 12pt;
+        }
+        nav a:hover { color: #8c6239; text-decoration: underline; }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            color: #8c6239;
+            border-bottom: 2px solid #d4a373;
+            padding-bottom: 5px;
+            font-size: 18pt;
+        }
+        .grid-postres {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .item {
+            background-color: #ffffff;
+            border: 1px solid #e3d5ca;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .item-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #f5ebe0;
+        }
+        .item-content {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .item h3 {
+            margin: 0 0 10px 0;
+            color: #6c584c;
+            font-size: 14pt;
+        }
+        .item p {
+            font-size: 10pt;
+            margin: 0 0 15px 0;
+            color: #666;
+            flex-grow: 1;
+        }
+        .price {
+            color: #d4a373;
+            font-weight: bold;
+            font-size: 14pt;
+        }
+        .badge-agotado {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(220, 53, 69, 0.9);
+            color: white;
+            padding: 5px 10px;
+            font-size: 9pt;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        .no-disponible {
+            opacity: 0.6;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #6c584c;
+            color: #ffffff;
+            font-size: 10pt;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Nuestros Postres</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="postres.html">Postres</a>
+        <a href="reposteria.html">Repostería</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="local.html">Nuestro Local</a>
+        <a href="desarrollador.html">Desarrollador</a>
+        <a href="config.html" style="color: #d4a373;">⚙️ Config</a>
+    </nav>
+
+    <div class="container">
+        <h2 class="section-title">Postres Destacados</h2>
+        <p>Explora nuestra selección de postres fríos y delicias preparadas diariamente.</p>
+
+        <div class="grid-postres" id="contenedor-postres">
+            </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Dulces Momentos - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Datos iniciales por defecto si la base de datos local está vacía
+        const postresPredeterminados = [
+            { id: "1", nombre: "Tres Leches Clásico", descripcion: "Bizcocho esponjoso bañado en tres leches, decorado con merengue italiano y canela.", precio: "4.50", imagen: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=500", disponible: true },
+            { id: "2", nombre: "Marquesa de Chocolate", descripcion: "Capas alternas de galletas María y una suave y densa crema de chocolate oscuro.", precio: "3.99", imagen: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=500", disponible: true },
+            { id: "3", nombre: "Mousse de Parcha (Maracuyá)", descripcion: "Un postre ligero y refrescante con el equilibrio perfecto entre ácido y dulce.", precio: "3.50", imagen: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=500", disponible: true }
+        ];
+
+        function cargarPostres() {
+            let listaPostres = JSON.parse(localStorage.getItem('postres_db'));
+            if (!listaPostres) {
+                listaPostres = postresPredeterminados;
+                localStorage.setItem('postres_db', JSON.stringify(listaPostres));
+            }
+
+            const contenedor = document.getElementById('contenedor-postres');
+            contenedor.innerHTML = '';
+
+            listaPostres.forEach(postre => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `item ${!postre.disponible ? 'no-disponible' : ''}`;
+                
+                let badgeAgotado = !postre.disponible ? `<span class="badge-agotado">Agotado</span>` : '';
+
+                itemDiv.innerHTML = `
+                    ${badgeAgotado}
+                    <img src="${postre.imagen || 'https://via.placeholder.com/500x350?text=Postre'}" alt="${postre.nombre}" class="item-img">
+                    <div class="item-content">
+                        <h3>${postre.nombre}</h3>
+                        <p>${postre.descripcion || 'Sin descripción disponible.'}</p>
+                        <span class="price">$${parseFloat(postre.precio).toFixed(2)}</span>
+                    </div>
+                `;
+                contenedor.appendChild(itemDiv);
+            });
+        }
+
+        window.onload = cargarPostres;
+    </script>
+</body>
+</html>

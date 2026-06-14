@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Dulces Momentos</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #fdfbf7; color: #4a3b32; margin: 0; padding: 0; line-height: 1.6; }
+        header { background-color: #6c584c; color: #ffffff; padding: 20px 0; text-align: center; }
+        nav { background-color: #f5ebe0; text-align: center; padding: 10px; border-bottom: 2px solid #e3d5ca; }
+        nav a { color: #6c584c; text-decoration: none; font-weight: bold; margin: 0 15px; }
+        .container { max-width: 600px; margin: 30px auto; padding: 0 20px; }
+        .section-title { color: #6c584c; border-bottom: 2px solid #d4a373; padding-bottom: 5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 12px; border: 1px solid #e3d5ca; border-radius: 6px; box-sizing: border-box; font-size: 11pt;}
+        input:focus, textarea:focus { outline: 2px solid #d4a373; background-color: #fffdfa;}
+        button { background-color: #6c584c; color: white; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 12pt; font-weight: bold; width: 100%; transition: background 0.2s; }
+        button:hover { background-color: #4a3b32; }
+        footer { text-align: center; padding: 20px; background-color: #6c584c; color: #ffffff; margin-top: 40px; font-size: 10pt; }
+    </style>
+</head>
+<body>
+    <header><h1>Contacto</h1></header>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="postres.html">Postres</a>
+        <a href="reposteria.html">Repostería</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="local.html">Nuestro Local</a>
+        <a href="desarrollador.html">Desarrollador</a>
+        <a href="config.html" style="color: #d4a373;">⚙️ Config</a>
+    </nav>
+    <div class="container">
+        <h2 class="section-title">Escríbenos</h2>
+        <p>¿Tienes un evento especial o una duda? Envíanos un mensaje.</p>
+        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('¡Mensaje enviado al administrador del sistema con éxito!');">
+            <div class="form-group"><label for="nombre">Nombre Completo</label><input type="text" id="nombre" required placeholder="Tu nombre"></div>
+            <div class="form-group"><label for="correo">Correo Electrónico</label><input type="email" id="correo" required placeholder="tu@correo.com"></div>
+            <div class="form-group"><label for="mensaje">Mensaje o Pedido</label><textarea id="mensaje" rows="4" required placeholder="Detalla tu consulta..."></textarea></div>
+            <button type="submit">Enviar Mensaje</button>
+        </form>
+    </div>
+    <footer><p>&copy; 2026 Dulces Momentos - Todos los derechos reservados.</p></footer>
+</body>
+</html>

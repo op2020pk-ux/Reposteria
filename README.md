@@ -7,5 +7,7 @@ pensada para organizar de forma atractiva un catálogo de productos,
 recetas o información de contacto para un emprendimiento de este tipo.
 
 --- NOTA: Este es un trabajo escolar simple.
+
 Esta creado solo en "html5 y Css"
+
 -- Diseñado por: OP
